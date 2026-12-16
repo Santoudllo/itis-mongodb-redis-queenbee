@@ -1,0 +1,11 @@
+
+# Environnement Python
+.venv/
+
+# Sauvegardes locales
+backup/
+
+# Fichiers temporaires Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
