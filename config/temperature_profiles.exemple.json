@@ -1,0 +1,18 @@
+{
+  "temperature_interieure": {
+    "min_c": 0,
+    "max_c": 60,
+    "alerte_basse_c": 20,
+    "alerte_haute_c": 40,
+    "version": "simulation-tp-v1",
+    "justification": "Exemple de simulation pour tester le TP ; ne constitue pas une norme apicole ni la fiche technique d'un capteur."
+  },
+  "temperature_exterieure": {
+    "min_c": -20,
+    "max_c": 65,
+    "alerte_basse_c": 0,
+    "alerte_haute_c": 45,
+    "version": "simulation-tp-v1",
+    "justification": "Exemple pédagogique uniquement ; à remplacer par des limites justifiées pour la source du dataset."
+  }
+}

@@ -1,0 +1,662 @@
+[
+  {
+    "id": "INS-SIM-RU-SN-DAKAR-01",
+    "ruche_id": "RU-SN-DAKAR-01",
+    "date": "2025-03-27T10:01:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 1.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/DAKAR",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-DAKAR-02",
+    "ruche_id": "RU-SN-DAKAR-02",
+    "date": "2025-03-27T10:02:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 2.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/DAKAR",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-DAKAR-03",
+    "ruche_id": "RU-SN-DAKAR-03",
+    "date": "2025-03-27T10:03:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 3.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/DAKAR",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-DAKAR-04",
+    "ruche_id": "RU-SN-DAKAR-04",
+    "date": "2025-03-27T10:04:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 4.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/DAKAR",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-DAKAR-05",
+    "ruche_id": "RU-SN-DAKAR-05",
+    "date": "2025-03-27T10:05:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 5.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/DAKAR",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-KOLDA-01",
+    "ruche_id": "RU-SN-KOLDA-01",
+    "date": "2025-03-27T10:01:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 1.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/KOLDA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-KOLDA-02",
+    "ruche_id": "RU-SN-KOLDA-02",
+    "date": "2025-03-27T10:02:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 2.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/KOLDA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-KOLDA-03",
+    "ruche_id": "RU-SN-KOLDA-03",
+    "date": "2025-03-27T10:03:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 3.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/KOLDA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-KOLDA-04",
+    "ruche_id": "RU-SN-KOLDA-04",
+    "date": "2025-03-27T10:04:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 4.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/KOLDA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-SN-KOLDA-05",
+    "ruche_id": "RU-SN-KOLDA-05",
+    "date": "2025-03-27T10:05:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 5.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:SN/KOLDA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-NGAOUNDERE-01",
+    "ruche_id": "RU-CM-NGAOUNDERE-01",
+    "date": "2025-03-27T10:01:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 1.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/NGAOUNDERE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-NGAOUNDERE-02",
+    "ruche_id": "RU-CM-NGAOUNDERE-02",
+    "date": "2025-03-27T10:02:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 2.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/NGAOUNDERE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-NGAOUNDERE-03",
+    "ruche_id": "RU-CM-NGAOUNDERE-03",
+    "date": "2025-03-27T10:03:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 3.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/NGAOUNDERE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-NGAOUNDERE-04",
+    "ruche_id": "RU-CM-NGAOUNDERE-04",
+    "date": "2025-03-27T10:04:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 4.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/NGAOUNDERE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-NGAOUNDERE-05",
+    "ruche_id": "RU-CM-NGAOUNDERE-05",
+    "date": "2025-03-27T10:05:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 5.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/NGAOUNDERE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-GAROUA-01",
+    "ruche_id": "RU-CM-GAROUA-01",
+    "date": "2025-03-27T10:01:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 1.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/GAROUA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-GAROUA-02",
+    "ruche_id": "RU-CM-GAROUA-02",
+    "date": "2025-03-27T10:02:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 2.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/GAROUA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-GAROUA-03",
+    "ruche_id": "RU-CM-GAROUA-03",
+    "date": "2025-03-27T10:03:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 3.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/GAROUA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-GAROUA-04",
+    "ruche_id": "RU-CM-GAROUA-04",
+    "date": "2025-03-27T10:04:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 4.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/GAROUA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CM-GAROUA-05",
+    "ruche_id": "RU-CM-GAROUA-05",
+    "date": "2025-03-27T10:05:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 5.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CM/GAROUA",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-ABIDJAN-01",
+    "ruche_id": "RU-CI-ABIDJAN-01",
+    "date": "2025-03-27T10:01:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 1.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/ABIDJAN",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-ABIDJAN-02",
+    "ruche_id": "RU-CI-ABIDJAN-02",
+    "date": "2025-03-27T10:02:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 2.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/ABIDJAN",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-ABIDJAN-03",
+    "ruche_id": "RU-CI-ABIDJAN-03",
+    "date": "2025-03-27T10:03:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 3.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/ABIDJAN",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-ABIDJAN-04",
+    "ruche_id": "RU-CI-ABIDJAN-04",
+    "date": "2025-03-27T10:04:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 4.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/ABIDJAN",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-ABIDJAN-05",
+    "ruche_id": "RU-CI-ABIDJAN-05",
+    "date": "2025-03-27T10:05:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 5.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/ABIDJAN",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-BOUAKE-01",
+    "ruche_id": "RU-CI-BOUAKE-01",
+    "date": "2025-03-27T10:01:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 1.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/BOUAKE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-BOUAKE-02",
+    "ruche_id": "RU-CI-BOUAKE-02",
+    "date": "2025-03-27T10:02:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 2.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/BOUAKE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-BOUAKE-03",
+    "ruche_id": "RU-CI-BOUAKE-03",
+    "date": "2025-03-27T10:03:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 3.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/BOUAKE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-BOUAKE-04",
+    "ruche_id": "RU-CI-BOUAKE-04",
+    "date": "2025-03-27T10:04:00.000Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 4.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/BOUAKE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "id": "INS-SIM-RU-CI-BOUAKE-05",
+    "ruche_id": "RU-CI-BOUAKE-05",
+    "date": "2025-03-27T10:05:00.000Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "note",
+        "texte": "Inspection ENTIEREMENT FICTIVE pour le TP. Site, colonie, date et etat sanitaire ne sont pas des observations de terrain."
+      },
+      {
+        "type": "varroa_simule",
+        "niveau": 5.0,
+        "texte": "Nombre fictif choisi pour tester les observations ; aucun diagnostic reel."
+      }
+    ],
+    "provenance": {
+      "source": "queenbee:inspection-simulee:CI/BOUAKE",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "nom": "Responsable fictif TP - Sénégal",
+    "email": "responsable-sn@example.org",
+    "provenance": {
+      "source": "queenbee:simulation:SN; compte sans identite reelle",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "nom": "Responsable fictif TP - Cameroun",
+    "email": "responsable-cm@example.org",
+    "provenance": {
+      "source": "queenbee:simulation:CM; compte sans identite reelle",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  },
+  {
+    "nom": "Responsable fictif TP - Côte d'Ivoire",
+    "email": "responsable-ci@example.org",
+    "provenance": {
+      "source": "queenbee:simulation:CI; compte sans identite reelle",
+      "nature": "simulation",
+      "collecte_le": "2026-12-17T13:30:14.786Z"
+    }
+  }
+]

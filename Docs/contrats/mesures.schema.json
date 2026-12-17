@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "Mesure": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "sujet_type": {
+          "enum": [
+            "ruche",
+            "site"
+          ],
+          "title": "Sujet Type",
+          "type": "string"
+        },
+        "sujet_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Sujet Id",
+          "type": "string"
+        },
+        "capteur_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Capteur Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "temperature_interieure",
+            "temperature_exterieure",
+            "humidite",
+            "poids"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "valeur": {
+          "title": "Valeur",
+          "type": "number"
+        },
+        "unite": {
+          "enum": [
+            "C",
+            "%",
+            "kg"
+          ],
+          "title": "Unite",
+          "type": "string"
+        },
+        "date": {
+          "format": "date-time",
+          "title": "Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "id",
+        "sujet_type",
+        "sujet_id",
+        "capteur_id",
+        "type",
+        "valeur",
+        "unite",
+        "date"
+      ],
+      "title": "Mesure",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "nature": {
+          "enum": [
+            "simulation",
+            "observation",
+            "prevision",
+            "modele"
+          ],
+          "title": "Nature",
+          "type": "string"
+        },
+        "collecte_le": {
+          "format": "date-time",
+          "title": "Collecte Le",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "nature",
+        "collecte_le"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Mesure"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -5,14 +5,14 @@ Ce schéma a été préparé avant la précision des consignes. Lire d'abord
 puis [l'organisation des contrôles et chargements](02_organisation_tp.md).
 
 Le nouveau TP répartit les données entre PostgreSQL (utilisateurs, sites,
-ruches), MongoDB (mesures, inspections) et Redis (alertes). FastAPI permettra
-ensuite de les consulter sur le port 8000. Cette première étape prépare
-uniquement les tables PostgreSQL ; les nouveaux scripts de chargement et
-l'API seront ajoutés aux étapes suivantes.
+ruches), MongoDB (mesures, inspections) et Redis (alertes). FastAPI permet
+de les consulter sur le port 8000 et applique les contrôles avant insertion.
+Le fonctionnement est décrit dans [la structure d'implémentation](03_structure_implementation.md)
+et le [contrat JSON](04_contrat_datasets.md).
 
-Les anciens scripts `import_data.sh`, `load_hives_inspections_mongo.js` et
-`verify_data.js` ne font pas partie du nouveau processus. Aucune donnée
-existante de MongoDB ou Redis n'est supprimée ni déplacée à cette étape.
+Les anciens scripts MongoDB/Redis ne font pas partie du nouveau processus.
+Aucune donnée existante de MongoDB ou Redis n'est supprimée ni déplacée à cette
+étape.
 
 ## Relations entre les tables
 
@@ -66,6 +66,7 @@ erDiagram
 | `latitude`, `longitude` | Coordonnées du site ou de la ruche ; valeurs limitées aux plages géographiques valides |
 | `ruches.tags` | Tableau de textes décrivant la ruche, par exemple `ombre` ou `maintenance` |
 | `cree_le` | Date de création de la ligne, avec gestion du fuseau horaire |
+| `document` | JSONB contenant l'objet normalisé et sa provenance, pour les imports contrôlés et l'audit |
 
 `PRIMARY KEY` identifie une ligne sans ambiguïté. `UNIQUE` interdit les doublons
 sur un champ. `NOT NULL` rend un champ obligatoire. `CHECK` contrôle une valeur.
@@ -73,7 +74,7 @@ Les clés étrangères garantissent les liens **dans PostgreSQL**. La suppressio
 d'un utilisateur ayant des sites ou d'un site ayant des ruches est refusée
 pour éviter de laisser des lignes sans parent.
 
-L'ordre du futur chargement sera donc : **utilisateurs → sites → ruches**.
+L'ordre du chargement est : **utilisateurs → sites → ruches**.
 
 ## Le lien avec MongoDB et Redis
 
@@ -104,7 +105,9 @@ docker compose up -d postgres
 ```
 
 Le fichier [001_schema.sql](../scripts/postgres/001_schema.sql) est monté en
-lecture seule dans `/docker-entrypoint-initdb.d/`.
+lecture seule dans `/docker-entrypoint-initdb.d/`. L'API le rejoue également
+au démarrage pour préparer les volumes déjà initialisés et ajouter les colonnes
+JSONB nécessaires. Le chargement métier passe ensuite par les routes d'import.
 
 - **Avec un volume PostgreSQL neuf**, l'image exécute automatiquement le SQL
   pendant sa première initialisation.
@@ -118,11 +121,11 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB
 Cette commande lit les identifiants dans l'environnement du conteneur.
 Le script ne contient aucun `DROP` ni `DELETE` et peut être relancé sans
 dupliquer les tables. `CREATE TABLE IF NOT EXISTS` ne modifie toutefois pas
-une table préexistante : une évolution future du modèle nécessitera une
-migration explicite.
+une table préexistante : les évolutions sont ajoutées explicitement via
+`ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, comme la colonne `document`.
 
 Il n'est pas nécessaire de supprimer les volumes pour appliquer cette étape.
-Les scripts de chargement des données ne sont pas encore branchés au démarrage.
+Le service `chargement` appelle les nouveaux scripts après démarrage de l'API.
 
 ## Vérifier et explorer
 
@@ -160,5 +163,5 @@ JOIN utilisateurs AS u ON u.id = s.utilisateur_id;
 Depuis un outil installé sur l'ordinateur, utiliser `localhost:5433`.
 Depuis un futur service Docker du même projet, utiliser `postgres:5432`.
 
-La prochaine étape sera le choix des sources et la création de nouveaux
-scripts Python pour alimenter ces tables, puis MongoDB et Redis.
+Les collègues doivent fournir les fichiers conformes au contrat JSON.
+Les scripts Python passent par l'API pour alimenter ces tables, puis MongoDB et Redis.

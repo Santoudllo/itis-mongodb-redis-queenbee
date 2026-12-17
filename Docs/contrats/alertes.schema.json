@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "Alerte": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mesure_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Mesure Id",
+          "type": "string"
+        },
+        "regle": {
+          "enum": [
+            "temperature_haute",
+            "temperature_basse"
+          ],
+          "title": "Regle",
+          "type": "string"
+        },
+        "version_regle": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Version Regle",
+          "type": "string"
+        },
+        "gravite": {
+          "enum": [
+            "information",
+            "avertissement",
+            "critique"
+          ],
+          "title": "Gravite",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "date_creation": {
+          "format": "date-time",
+          "title": "Date Creation",
+          "type": "string"
+        },
+        "expire_le": {
+          "format": "date-time",
+          "title": "Expire Le",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "id",
+        "mesure_id",
+        "regle",
+        "version_regle",
+        "gravite",
+        "message",
+        "date_creation",
+        "expire_le"
+      ],
+      "title": "Alerte",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "nature": {
+          "enum": [
+            "simulation",
+            "observation",
+            "prevision",
+            "modele"
+          ],
+          "title": "Nature",
+          "type": "string"
+        },
+        "collecte_le": {
+          "format": "date-time",
+          "title": "Collecte Le",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "nature",
+        "collecte_le"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Alerte"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
