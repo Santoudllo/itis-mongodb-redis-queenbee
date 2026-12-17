@@ -1,13 +1,13 @@
 const fs = require("fs");
 
-const hivesData = JSON.parse(fs.readFileSync("/tmp/hives_400.json", "utf8"));
+const hivesData = JSON.parse(fs.readFileSync("/data/seed/hives_400.json", "utf8"));
 const existingCodes = new Set(db.hives.distinct("code"));
 const toInsertHives = hivesData.filter(h => !existingCodes.has(h.code));
 if (toInsertHives.length > 0) {
   db.hives.insertMany(toInsertHives);
 }
 
-const inspData = JSON.parse(fs.readFileSync("/tmp/inspections_2000.json", "utf8")).map(doc => ({
+const inspData = JSON.parse(fs.readFileSync("/data/seed/inspections_2000.json", "utf8")).map(doc => ({
   ...doc,
   date: new Date(doc.date)
 }));
