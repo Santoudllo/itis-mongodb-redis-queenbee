@@ -1,330 +1,130 @@
-# QueenBee – Environnement MongoDB & Redis
+# QueenBee — PostgreSQL, MongoDB, Redis et FastAPI
 
-Environnement Docker utilisé dans le cadre de la formation **MongoDB et Redis – Projet QueenBee**, Mastère 1 Développement – ITIS Évry.
+Projet pédagogique : les collègues fournissent les datasets ; ce dépôt les
+vérifie, les importe dans les bases appropriées et contrôle les données stockées.
 
-Ce dépôt fournit un environnement prêt à l'emploi pour manipuler MongoDB et Redis à partir d'un jeu de données synthétique inspiré du projet QueenBee.
+Un [jeu du Sénégal, du Cameroun et de Côte d'Ivoire](Docs/05_sources_donnees.md)
+est fourni dans `data/datasets/` : géographie réelle, météo de modèle,
+données apicoles fictives signalées et alertes calculées.
 
----
+## Documentation à lire
 
-## 1. Prérequis
+1. [Gouvernance des données](Docs/01_gouvernance_donnees.md) : finalités et règles.
+2. [Organisation du chargement](Docs/02_organisation_tp.md).
+3. [Implémentation et commandes](Docs/03_structure_implementation.md).
+4. **[Contrat JSON à transmettre aux collègues](Docs/04_contrat_datasets.md)**.
+5. [Modèle PostgreSQL](Docs/postgresql.md).
 
-- Docker
-- Docker Compose
+## Membre de l'équipe
 
-Vérifier les installations :
+Noms des membres du Groupe :
 
-```bash
-docker --version
-docker compose version
+- FRANCIS KENNE TSASSE 
+- SOUFIANE BENHABBOUL
+- JIOKENG WOTEU STEVE ROVANOL
+
+
+## Code de l'API
+
+Le code est regroupé dans `app/` :
+
+- `main.py` : toutes les routes FastAPI.
+- `modeles.py` : les formats JSON attendus.
+- `validation.py` : les contrôles avant insertion et l'import.
+- `verification.py` : la consultation et l'audit.
+- `postgres.py`, `mongo.py`, `redis.py` : les accès aux bases.
+- `config.py` et `outils.py` : configuration et fonctions communes.
+
+Pour comprendre un import, suivre **main → modeles → validation → base**.
+
+## Préparer les données
+
+Conserver le `.env` existant. Pour une nouvelle installation, créer `.env`
+à partir de `.env.example` et choisir un mot de passe.
+
+Déposer ces fichiers JSON UTF-8 dans `data/datasets/` :
+
+```text
+dataset-utilisateurs.json
+dataset-sites.json
+dataset-ruches.json
+dataset-mesures.json
+dataset-inspections.json
+dataset-alertes.json
 ```
 
-## 2. Démarrer les services
+Chaque fichier est un tableau d'objets ; `[]` exprime une famille sans données.
+Les [schémas JSON](Docs/contrats/) expliquent le format attendu.
 
-Depuis le répertoire du projet, exécuter :
+Renseigner les plages de température dans `config/temperature_profiles.json`.
+Le fichier actif est vide au départ : une température sans profil correspondant
+est refusée. L'exemple de configuration est réservé aux simulations.
 
-```bash
-docker compose up -d
-```
+## Démarrer
 
-Cette commande démarre les deux services :
-
-- **MongoDB** : base de données documentaire.
-- **Redis** : système de stockage en mémoire.
-
-## 3. Vérifier les conteneurs
+Prérequis : Docker et Docker Compose. Depuis la racine du projet :
 
 ```bash
-docker compose ps
+docker compose up -d --build
+docker compose ps -a
+docker compose logs chargement
 ```
 
-Les deux conteneurs doivent être à l'état `Up`.
+Les trois bases démarrent, puis l'API prépare les tables et index. Le service
+temporaire `chargement` lit les fichiers et appelle les imports FastAPI dans
+l'ordre : utilisateurs → sites → ruches → mesures → inspections → alertes.
+Il demande ensuite l'audit final.
 
-| Service | Conteneur | Port |
+Le chargement est réussi quand il affiche `Exited (0)` et un rapport de statut
+`ok`. Un fichier manquant ou un lot refusé entraîne un échec explicite.
+Les rapports se trouvent dans `data/rejets/`. L'API peut être saine même si
+les données ne sont pas encore fournies.
+
+## Relancer un chargement
+
+Après réception ou correction des fichiers :
+
+```bash
+docker compose run --rm chargement
+```
+
+Une relance avec les mêmes identifiants ignore les doublons identiques.
+Un identifiant réutilisé avec un autre contenu est refusé sans écrasement.
+Les lots déjà réussis restent présents si un lot ultérieur échoue.
+
+## API et consultation
+
+Documentation interactive : **[http://localhost:8000/docs](http://localhost:8000/docs)**.
+
+| Routes | Utilité |
+|---|---|
+| `GET /health/live`, `GET /health/ready` | Disponibilité |
+| `GET /configuration/regles` | Profils de température et limites actifs |
+| `POST /validation/<dataset>` | Vérifier sans écrire |
+| `POST /imports/<dataset>` | Vérifier puis importer |
+| `GET /verification/bases` | Auditer les données déjà présentes |
+| `GET /donnees/{dataset}` | Consulter les documents avec pagination |
+
+Les six noms de datasets sont `utilisateurs`, `sites`, `ruches`, `mesures`,
+`inspections` et `alertes`. Swagger affiche un modèle JSON précis pour chacun.
+
+## Bases
+
+| Service | Depuis l'ordinateur | Stockage du TP |
 |---|---|---|
-| MongoDB | `queenbee-mongodb` | `27017` |
-| Redis | `queenbee-redis` | `6379` |
+| PostgreSQL | `localhost:5433` | Base `POSTGRES_DB` : utilisateurs, sites, ruches |
+| MongoDB | `localhost:27017` | Base `queenbee_tp` : mesures, inspections |
+| Redis | `localhost:6379` | Préfixe `queenbee:alerte:`, expiration absolue |
+| FastAPI | `localhost:8000` | API |
 
-## 4. Importer les données QueenBee
+Les anciennes collections MongoDB dans `queenbee` sont conservées. Le nouveau
+processus utilise uniquement les scripts décrits dans cette documentation.
+La configuration et les fichiers `.env` ne doivent pas être publiés avec leurs
+secrets.
 
-Le dépôt contient trois fichiers JSON :
+## Tests
 
-- `data/hives.json` : données des ruches.
-- `data/inspections.json` : inspections et observations.
-- `data/measures.json` : mesures des capteurs.
+Voir [la procédure des tests d'intégration](tests/README.md).
+Les tests créent des bases et clés temporaires dédiées, puis les nettoient.
+Ils couvrent aussi le chargement complet par HTTP et sa relance.
 
-Pour importer les données dans MongoDB, exécuter :
-
-```bash
-./scripts/import_data.sh
-```
-
-Le script réalise automatiquement les opérations suivantes :
-
-1. Vérification de la présence des fichiers JSON.
-2. Vérification du démarrage du conteneur MongoDB.
-3. Vérification que les collections sont vides.
-4. Importation des ruches.
-5. Importation des inspections.
-6. Importation des mesures.
-7. Conversion des champs `date` en véritables dates BSON.
-8. Affichage du nombre de documents importés.
-
-### Volumétrie attendue
-
-| Collection | Nombre de documents |
-|---|---:|
-| `hives` | 5 |
-| `inspections` | 5 |
-| `measures` | 10 |
-| **Total** | **20** |
-
-**Important :** le script refuse de réimporter les données si une des collections contient déjà des documents. Cette protection évite les doublons.
-
-## 5. Vérifier les données importées
-
-Après l'importation, exécuter le script de vérification :
-
-```bash
-docker exec -i queenbee-mongodb mongosh queenbee --quiet < scripts/verify_data.js
-```
-
-Ce script vérifie automatiquement :
-
-- Le nombre de documents dans chaque collection.
-- Le type BSON des champs `date`.
-- La structure GeoJSON des positions des ruches.
-- La présence d'une observation contenant le mot `frelon`.
-
-Résultat attendu :
-
-```text
-VERIFICATION REUSSIE
-```
-
-## 6. Accéder à MongoDB
-
-Ouvrir le shell MongoDB :
-
-```bash
-docker exec -it queenbee-mongodb mongosh queenbee
-```
-
-Quelques commandes utiles :
-
-```javascript
-// Afficher les collections
-show collections
-
-// Compter les documents
-db.hives.countDocuments()
-db.inspections.countDocuments()
-db.measures.countDocuments()
-
-// Afficher les ruches
-db.hives.find().pretty()
-
-// Afficher une ruche précise
-db.hives.findOne({ code: "RU-0142" })
-
-// Afficher les inspections
-db.inspections.find().pretty()
-
-// Afficher les mesures
-db.measures.find().pretty()
-
-// Quitter le shell
-exit
-```
-
-**Base de données :** `queenbee`
-
-## 7. Accéder à Redis
-
-Ouvrir le terminal Redis :
-
-```bash
-docker exec -it queenbee-redis redis-cli
-```
-
-Tester la connexion :
-
-```redis
-PING
-```
-
-Résultat attendu :
-
-```text
-PONG
-```
-
-Tester l'écriture et la lecture :
-
-```redis
-SET formation "MongoDB et Redis"
-GET formation
-```
-
-Supprimer la clé de test :
-
-```redis
-DEL formation
-```
-
-Quitter Redis :
-
-```redis
-EXIT
-```
-
-**Accès Redis :**
-
-- Conteneur : `queenbee-redis`
-- Port : `6379`
-
-## 8. Consulter les logs
-
-Logs MongoDB :
-
-```bash
-docker compose logs -f mongodb
-```
-
-Logs Redis :
-
-```bash
-docker compose logs -f redis
-```
-
-Afficher les logs sans suivre leur évolution :
-
-```bash
-docker compose logs mongodb
-docker compose logs redis
-```
-
-## 9. Arrêter et redémarrer les services
-
-Arrêter les conteneurs sans supprimer les données :
-
-```bash
-docker compose stop
-```
-
-Redémarrer les conteneurs :
-
-```bash
-docker compose start
-```
-
-Arrêter et supprimer les conteneurs et le réseau :
-
-```bash
-docker compose down
-```
-
-### Remise à zéro complète
-
-Pour supprimer également les volumes et toutes les données persistantes :
-
-```bash
-docker compose down -v
-docker compose up -d
-```
-
-Puis réimporter les données :
-
-```bash
-./scripts/import_data.sh
-```
-
-**Attention :** la commande `docker compose down -v` supprime les volumes Docker et donc les données persistantes de MongoDB et Redis. À utiliser uniquement pour une remise à zéro volontaire.
-
-## 10. Comprendre le modèle de données pédagogique
-
-Le jeu de données fourni dans ce dépôt est un **sous-ensemble pédagogique adapté aux exercices de la formation MongoDB**.
-
-Il reprend les noms de champs utilisés dans les supports de cours :
-
-| Collection | Champs principaux |
-|---|---|
-| `hives` | `code`, `site`, `espece`, `actif`, `tags`, `position` |
-| `inspections` | `ruche_id`, `date`, `etat`, `observations` |
-| `measures` | `ruche_id`, `date`, `temperature`, `humidite`, `poids_kg` |
-
-Les inspections contiennent notamment des observations embarquées relatives au couvain, au varroa et aux notes.
-
-Les positions géographiques des ruches utilisent le format GeoJSON :
-
-```javascript
-position: {
-    type: "Point",
-    coordinates: [longitude, latitude]
-}
-```
-
-Les dates des inspections et des mesures sont converties en BSON Date pendant l'importation.
-
-### Différence avec le cahier des charges commun QueenBee
-
-Le cahier des charges fonctionnel commun QueenBee présente un modèle métier plus large, comprenant notamment :
-
-- Les utilisateurs et leurs rôles.
-- Les ruches et les capteurs associés.
-- Les sites et les coopératives.
-- Les mesures IoT.
-- Les inspections.
-- Les récoltes.
-- Les alertes.
-- La gestion des données hors ligne et leur synchronisation.
-
-Le format de message capteur présenté dans le cahier des charges utilise notamment les champs suivants :
-
-| Cahier des charges commun | Modèle pédagogique MongoDB |
-|---|---|
-| `hive_id` | `ruche_id` |
-| `timestamp` | `date` |
-| `weight_kg` | `poids_kg` |
-| `temp_internal_c` | `temperature` |
-| `humidity_pct` | `humidite` |
-
-Le cahier des charges comporte également d'autres informations, comme `site_id`, `temp_external_c`, `acoustic_activity_score` et `battery_pct`, qui ne sont pas présentes dans notre jeu de données initial.
-
-**Le dépôt ne constitue donc pas l'implémentation complète du modèle métier QueenBee.** Il sert de support pratique à l'apprentissage de MongoDB et Redis, en cohérence avec les exemples présentés pendant le cours.
-
-## 11. Volume des données et démonstration des performances
-
-Le jeu de données initial contient seulement 20 documents.
-
-Ce volume réduit est volontaire. Il permet aux étudiants de comprendre la structure des documents, d'effectuer des requêtes, de réaliser des agrégations et de manipuler les différents types d'index.
-
-En revanche, ces 20 documents ne sont pas suffisants pour tirer des conclusions pertinentes sur les performances de l'indexation.
-
-Un jeu de données plus volumineux sera préparé séparément pour les démonstrations de performances :
-
-- Comparaison `COLLSCAN` et `IXSCAN`.
-- Analyse des documents examinés et retournés.
-- Utilisation de `explain("executionStats")`.
-- Comparaison avant et après création d'index.
-
-Le dépôt de départ reste ainsi léger et facile à installer pour tous les étudiants.
-
-## 12. Informations techniques
-
-| Élément | Configuration |
-|---|---|
-| MongoDB | `mongo:7` |
-| Redis | `redis:7-alpine` |
-| Base MongoDB | `queenbee` |
-| Conteneur MongoDB | `queenbee-mongodb` |
-| Conteneur Redis | `queenbee-redis` |
-| Port MongoDB | `27017` |
-| Port Redis | `6379` |
-| Persistance | Volumes Docker |
-
-Cet environnement est destiné à un usage pédagogique local. Il n'est pas configuré pour une utilisation en production.
-
----
-
-*Formation MongoDB & Redis – Cas pratique QueenBee*  
-*ITIS Évry – Mastère 1 Développement*

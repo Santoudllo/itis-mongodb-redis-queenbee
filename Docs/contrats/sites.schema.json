@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "nature": {
+          "enum": [
+            "simulation",
+            "observation",
+            "prevision",
+            "modele"
+          ],
+          "title": "Nature",
+          "type": "string"
+        },
+        "collecte_le": {
+          "format": "date-time",
+          "title": "Collecte Le",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "nature",
+        "collecte_le"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Site": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "code": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "nom": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Nom",
+          "type": "string"
+        },
+        "pays": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Pays",
+          "type": "string"
+        },
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "responsable_email": {
+          "format": "email",
+          "title": "Responsable Email",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "code",
+        "nom",
+        "pays",
+        "latitude",
+        "longitude",
+        "responsable_email"
+      ],
+      "title": "Site",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Site"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

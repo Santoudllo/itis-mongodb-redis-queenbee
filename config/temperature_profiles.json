@@ -1,0 +1,18 @@
+{
+  "temperature_exterieure": {
+    "min_c": -50.0,
+    "max_c": 60.0,
+    "alerte_basse_c": null,
+    "alerte_haute_c": 35.0,
+    "version": "sn-cm-ci-era5-relecture-tp-v1",
+    "justification": "Meteo historique ERA5 par Open-Meteo : valeurs issues d'un modele, pas d'un capteur. Bornes -50/60 C et seuil 35 C choisis pour le controle pedagogique du TP, sans diagnostic apicole."
+  },
+  "temperature_interieure": {
+    "min_c": 0.0,
+    "max_c": 60.0,
+    "alerte_basse_c": null,
+    "alerte_haute_c": 40.0,
+    "version": "sn-cm-ci-interieur-simulation-v1",
+    "justification": "Temperatures interieures ENTIEREMENT SIMULEES pour le TP. Bornes 0/60 C et seuil 40 C pedagogiques ; aucun releve de capteur ni seuil biologique revendique."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "nature": {
+          "enum": [
+            "simulation",
+            "observation",
+            "prevision",
+            "modele"
+          ],
+          "title": "Nature",
+          "type": "string"
+        },
+        "collecte_le": {
+          "format": "date-time",
+          "title": "Collecte Le",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "nature",
+        "collecte_le"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Utilisateur": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "nom": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Nom",
+          "type": "string"
+        },
+        "email": {
+          "format": "email",
+          "title": "Email",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "nom",
+        "email"
+      ],
+      "title": "Utilisateur",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Utilisateur"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

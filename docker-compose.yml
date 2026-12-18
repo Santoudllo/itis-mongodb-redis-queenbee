@@ -1,4 +1,3 @@
-
 services:
   mongodb:
     image: mongo:7
@@ -8,6 +7,11 @@ services:
       - "127.0.0.1:27017:27017"
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   redis:
     image: redis:7-alpine
@@ -17,7 +21,84 @@ services:
       - "127.0.0.1:6379:6379"
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: queenbee-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/postgres/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    image: queenbee-tp-api:local
+    container_name: queenbee-api
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      MONGO_URI: mongodb://mongodb:27017
+      MONGO_DATABASE: ${MONGO_DATABASE:-queenbee_tp}
+      REDIS_URL: redis://redis:6379/0
+      REDIS_PREFIX: ${REDIS_PREFIX:-queenbee:alerte:}
+      MAX_BATCH_SIZE: ${MAX_BATCH_SIZE:-1000}
+      ALERT_MAX_DAYS: ${ALERT_MAX_DAYS:-7}
+      MESURES_RETENTION_DAYS: ${MESURES_RETENTION_DAYS:-90}
+    volumes:
+      - ./config:/app/config:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=15)"]
+      interval: 10s
+      timeout: 20s
+      start_period: 20s
+      retries: 5
+
+  chargement:
+    build: .
+    image: queenbee-tp-api:local
+    restart: "no"
+    command: ["python", "scripts/load_data.py"]
+    environment:
+      API_BASE_URL: http://api:8000
+      DATA_DIR: /app/data/datasets
+      REPORT_DIR: /app/data/rejets
+    volumes:
+      - ./data/datasets:/app/data/datasets:ro
+      - ./data/rejets:/app/data/rejets
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   mongo_data:
   redis_data:
+  postgres_data:

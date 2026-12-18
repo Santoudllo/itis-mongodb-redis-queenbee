@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "Inspection": {
+      "additionalProperties": false,
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "ruche_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Ruche Id",
+          "type": "string"
+        },
+        "date": {
+          "format": "date-time",
+          "title": "Date",
+          "type": "string"
+        },
+        "etat": {
+          "enum": [
+            "bon",
+            "surveillance",
+            "critique"
+          ],
+          "title": "Etat",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "minItems": 1,
+          "title": "Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "provenance",
+        "id",
+        "ruche_id",
+        "date",
+        "etat",
+        "observations"
+      ],
+      "title": "Inspection",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Type",
+          "type": "string"
+        },
+        "texte": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Texte"
+        },
+        "etat": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Etat"
+        },
+        "niveau": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Niveau"
+        },
+        "photos": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Photos",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "nature": {
+          "enum": [
+            "simulation",
+            "observation",
+            "prevision",
+            "modele"
+          ],
+          "title": "Nature",
+          "type": "string"
+        },
+        "collecte_le": {
+          "format": "date-time",
+          "title": "Collecte Le",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "nature",
+        "collecte_le"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/Inspection"
+  },
+  "type": "array",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Réponses brutes et rapports générés restent locaux.
+data/sources/*
+!data/sources/.gitkeep
+data/rejets/*
+!data/rejets/.gitkeep
