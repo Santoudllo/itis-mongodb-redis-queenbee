@@ -1,0 +1,164 @@
+{
+  "generateur": "prepare_sn_cm_ci-v1",
+  "prepare_le": "2026-12-17T13:30:14.786Z",
+  "pays": [
+    "Sénégal",
+    "Cameroun",
+    "Côte d'Ivoire"
+  ],
+  "periode_meteo": {
+    "debut": "2025-03-21",
+    "fin": "2025-03-27",
+    "modele": "ERA5",
+    "fuseau": "UTC"
+  },
+  "compteurs": {
+    "utilisateurs": 3,
+    "sites": 6,
+    "ruches": 30,
+    "mesures": 3696,
+    "inspections": 30,
+    "alertes": 155
+  },
+  "villes": [
+    {
+      "pays": "Sénégal",
+      "code_pays": "SN",
+      "ville": "Dakar",
+      "geonames_id": 2253354,
+      "latitude_ville": 14.6937,
+      "longitude_ville": -17.44406,
+      "latitude_grille_era5": 14.75,
+      "longitude_grille_era5": -17.25
+    },
+    {
+      "pays": "Sénégal",
+      "code_pays": "SN",
+      "ville": "Kolda",
+      "geonames_id": 2249782,
+      "latitude_ville": 12.8939,
+      "longitude_ville": -14.94125,
+      "latitude_grille_era5": 13.0,
+      "longitude_grille_era5": -15.0
+    },
+    {
+      "pays": "Cameroun",
+      "code_pays": "CM",
+      "ville": "Ngaoundéré",
+      "geonames_id": 2224827,
+      "latitude_ville": 7.32765,
+      "longitude_ville": 13.58472,
+      "latitude_grille_era5": 7.25,
+      "longitude_grille_era5": 13.5
+    },
+    {
+      "pays": "Cameroun",
+      "code_pays": "CM",
+      "ville": "Garoua",
+      "geonames_id": 2231320,
+      "latitude_ville": 9.30143,
+      "longitude_ville": 13.39771,
+      "latitude_grille_era5": 9.25,
+      "longitude_grille_era5": 13.5
+    },
+    {
+      "pays": "Côte d'Ivoire",
+      "code_pays": "CI",
+      "ville": "Abidjan",
+      "geonames_id": 2293538,
+      "latitude_ville": 5.35444,
+      "longitude_ville": -4.00167,
+      "latitude_grille_era5": 5.5,
+      "longitude_grille_era5": -4.0
+    },
+    {
+      "pays": "Côte d'Ivoire",
+      "code_pays": "CI",
+      "ville": "Bouaké",
+      "geonames_id": 2290956,
+      "latitude_ville": 7.69385,
+      "longitude_ville": -5.03031,
+      "latitude_grille_era5": 7.75,
+      "longitude_grille_era5": -5.0
+    }
+  ],
+  "mesures_par_nature": {
+    "modele": 2016,
+    "simulation": 1680
+  },
+  "valeurs_meteo_manquantes_non_remplacees": 0,
+  "sources": [
+    {
+      "nom": "geo_SN_DAKAR.json",
+      "url": "https://geocoding-api.open-meteo.com/v1/search?name=Dakar&count=5&language=fr&format=json&countryCode=SN",
+      "sha256": "1d38a3ccaf11958940096b226cad6b9b9484e64a9ae40f43f6e6bdc84752ceaa"
+    },
+    {
+      "nom": "meteo_SN_DAKAR_2025-03-21_2025-03-27_era5.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.6937&longitude=-17.44406&start_date=2025-03-21&end_date=2025-03-27&hourly=temperature_2m%2Crelative_humidity_2m&models=era5&timezone=GMT",
+      "sha256": "e56f1ae131844412542a8dbebc0c3cefae61a2f1734a7b97eab9c864eec3cfa7"
+    },
+    {
+      "nom": "geo_SN_KOLDA.json",
+      "url": "https://geocoding-api.open-meteo.com/v1/search?name=Kolda&count=5&language=fr&format=json&countryCode=SN",
+      "sha256": "f3627ba6471aec371b839ef84ed5067a037d5f8ff4ead7c7016a49d8fe031a0f"
+    },
+    {
+      "nom": "meteo_SN_KOLDA_2025-03-21_2025-03-27_era5.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.8939&longitude=-14.94125&start_date=2025-03-21&end_date=2025-03-27&hourly=temperature_2m%2Crelative_humidity_2m&models=era5&timezone=GMT",
+      "sha256": "e9a419d85a6b179d750c0d8f1c9b06e217bcbca0d2f8c1de010ca8b83c471b7f"
+    },
+    {
+      "nom": "geo_CM_NGAOUNDERE.json",
+      "url": "https://geocoding-api.open-meteo.com/v1/search?name=Ngaoundere&count=5&language=fr&format=json&countryCode=CM",
+      "sha256": "4fc416eb7171f88a86a45ff7894d536711cfb56ce00441f2d847f5b02404b15a"
+    },
+    {
+      "nom": "meteo_CM_NGAOUNDERE_2025-03-21_2025-03-27_era5.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=7.32765&longitude=13.58472&start_date=2025-03-21&end_date=2025-03-27&hourly=temperature_2m%2Crelative_humidity_2m&models=era5&timezone=GMT",
+      "sha256": "992ba32261c2a908b90cc9128672d6976696a9c963216443c697d74a2ca8d7f5"
+    },
+    {
+      "nom": "geo_CM_GAROUA.json",
+      "url": "https://geocoding-api.open-meteo.com/v1/search?name=Garoua&count=5&language=fr&format=json&countryCode=CM",
+      "sha256": "6cb40cbeedd3790080db7a3c07f15a64d6e997ab03b3bd0d10252416b49dc51f"
+    },
+    {
+      "nom": "meteo_CM_GAROUA_2025-03-21_2025-03-27_era5.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.30143&longitude=13.39771&start_date=2025-03-21&end_date=2025-03-27&hourly=temperature_2m%2Crelative_humidity_2m&models=era5&timezone=GMT",
+      "sha256": "74bb552b4db7d67ad6a1ad793e7f0e5088b9eddf04c5eecc43ea6bd92d41b172"
+    },
+    {
+      "nom": "geo_CI_ABIDJAN.json",
+      "url": "https://geocoding-api.open-meteo.com/v1/search?name=Abidjan&count=5&language=fr&format=json&countryCode=CI",
+      "sha256": "aa60028c6d54f5a3272cedb5d16e5c57454305454315d54405f80e5097b72e7b"
+    },
+    {
+      "nom": "meteo_CI_ABIDJAN_2025-03-21_2025-03-27_era5.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=5.35444&longitude=-4.00167&start_date=2025-03-21&end_date=2025-03-27&hourly=temperature_2m%2Crelative_humidity_2m&models=era5&timezone=GMT",
+      "sha256": "35437afe1423a746a258fee8a9cd3d2c9af00d43d86c059442c17107de549803"
+    },
+    {
+      "nom": "geo_CI_BOUAKE.json",
+      "url": "https://geocoding-api.open-meteo.com/v1/search?name=Bouake&count=5&language=fr&format=json&countryCode=CI",
+      "sha256": "708df7b89176f0158ca3bf3ccba5dcf79e0fd7fb15a6484f8176e1562447b1df"
+    },
+    {
+      "nom": "meteo_CI_BOUAKE_2025-03-21_2025-03-27_era5.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=7.69385&longitude=-5.03031&start_date=2025-03-21&end_date=2025-03-27&hourly=temperature_2m%2Crelative_humidity_2m&models=era5&timezone=GMT",
+      "sha256": "13b4472809b9601ef2eba1828b95d5797e11ed9bb02886e93e3012be8b6581d5"
+    }
+  ],
+  "attribution": "Weather data by Open-Meteo.com ; reanalyse ERA5 : ECMWF/Copernicus C3S ; geographie : GeoNames via Open-Meteo.",
+  "licence_donnees_api": {
+    "nom": "CC BY 4.0",
+    "url": "https://open-meteo.com/en/licence"
+  },
+  "limites": [
+    "Les localites et leurs coordonnees sont reelles ; les ruchers, utilisateurs, ruches, inspections et capteurs internes sont fictifs.",
+    "La meteo ERA5 est une reanalyse de modele aux coordonnees demandees, pas une mesure de terrain ni une temperature interne de ruche.",
+    "Les poids et temperatures interieures sont simules, identifies SIM et nature=simulation.",
+    "Les alertes sont une relecture historique avec des seuils de TP, pas un signalement reel de danger.",
+    "Les horodatages meteo originaux sont conserves ; collecte_le indique la recuperation/preparation locale."
+  ]
+}

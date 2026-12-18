@@ -1,0 +1,11 @@
+.git
+.qodo
+.env
+.env.*
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+Docs
+data/sources
+data/rejets
