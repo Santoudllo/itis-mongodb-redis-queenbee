@@ -15,6 +15,15 @@ données apicoles fictives signalées et alertes calculées.
 4. **[Contrat JSON à transmettre aux collègues](Docs/04_contrat_datasets.md)**.
 5. [Modèle PostgreSQL](Docs/postgresql.md).
 
+## Membre de l'équipe
+
+Noms des membres du Groupe :
+
+- FRANCIS KENNE TSASSE 
+- SOUFIANE BENHABBOUL
+- JIOKENG WOTEU STEVE ROVANOL
+
+
 ## Code de l'API
 
 Le code est regroupé dans `app/` :
