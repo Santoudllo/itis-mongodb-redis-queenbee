@@ -1,22 +1,10 @@
-# Datasets — Sénégal, Cameroun et Côte d'Ivoire
+Livrable projet Queenbee, Mise à jour du Docker Compose avec l'ajout de deux services : Api et Postgre
+implémentation de l'api avec tous les controlles pour vérifier la distribution des données dans les bases definies.
 
-Les six JSON concernent uniquement ces trois pays : Dakar et Kolda, Ngaoundéré
-et Garoua, Abidjan et Bouaké.
+Noms des membres du Groupe :
 
-Les localités proviennent de GeoNames via Open-Meteo. La température extérieure
-et l'humidité sont des données de modèle ERA5. Les utilisateurs, ruchers,
-ruches, inspections, poids et températures intérieures sont fictifs et signalés
-dans leur provenance. Les alertes sont calculées pour le TP.
+- FRANCIS KENNE TSASSE
+- SOUFIANE BENHABBOUL
+- JIOKENG WOTEU STEVE ROVANOL
 
-[Sources, limites et compteurs](../../Docs/05_sources_donnees.md) —
-[Manifeste](manifest.json) —
-[Gouvernance](../../Docs/01_gouvernance_donnees.md).
-
-Attribution : [Weather data by Open-Meteo.com](https://open-meteo.com/),
-ECMWF/Copernicus C3S (ERA5), GeoNames (géographie).
-[Données API sous CC BY 4.0](https://open-meteo.com/en/licence).
-Les adaptations consistent en une sélection de lieux, de dates et de variables,
-et une conversion au contrat JSON du TP.
-
-Le service Docker `chargement` lit ces fichiers. Aucun ancien jeu d'un autre
-pays n'est utilisé par ce dossier.
+Lien du projet : https://github.com/harfleur20/itis-mongodb-redis-queenbee
